@@ -519,7 +519,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
                  case ($monobook_action === "cite"):
                  case ($ACT === "media"): //var comes from DokuWiki
                  case ($ACT === "search"): //var comes from DokuWiki
-                   echo "mediawiki ns-2 ltr";
+                   echo "mediawiki ns-2 ".hsc($lang["direction"]);
                    break;
                  //special: other
                  case ($ACT === "edit"): //var comes from DokuWiki
@@ -527,12 +527,12 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
                  case ($ACT === "revisions"): //var comes from DokuWiki
                  case ($monobook_context === "discuss"):
                  case (preg_match("/^wiki$|^wiki:.*?$/i", getNS(getID()))):
-                   echo "mediawiki ns-1 ltr";
+                   echo "mediawiki ns-1 ".hsc($lang["direction"]);
                    break;
                  //"normal" content
                  case ($monobook_action === "print"):
                  default:
-                   echo "mediawiki ns-0 ltr";
+                   echo "mediawiki ns-0 ".hsc($lang["direction"]);
                    break;
              }
              ?>">
@@ -603,7 +603,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
           }
           ?>
 
-          <!-- start rendered wiki content -->
+          <main id="dokuwiki__content" class="<?php echo hsc(tpl_classes()); ?>">
           <?php
           //flush the buffer for faster page rendering, heaviest content follows
           if (function_exists("tpl_flush")) {
@@ -627,7 +627,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
                   break;
           }
           ?>
-          <!-- end rendered wiki content -->
+          </main>
 
           <br />
           <?php
