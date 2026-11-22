@@ -69,99 +69,50 @@ if (empty($conf["useacl"]) || //are there any users?
     }
 
 
-    //edit/create/show source tab
-    //ATTENTION: "ca-edit" is used as css id selector!
-    $_monobook_tabs["ca-edit"]["href"]      = wl(cleanID(getId()), array("do" => "edit", "rev" => (int)$rev), false, "&");
-    $_monobook_tabs["ca-edit"]["accesskey"] = "E";
-    if ($ACT === "edit"){ //$ACT comes from DokuWiki core
-        $_monobook_tabs["ca-edit"]["class"] = "selected";
-    }
-    if (!empty($INFO["writable"])){ //$INFO comes from DokuWiki core
-        if (!empty($INFO["draft"])){
-            $_monobook_tabs["ca-edit"]["href"] = wl(cleanID(getId()), array("do" => "draft", "rev" => (int)$rev), false, "&");
-            $_monobook_tabs["ca-edit"]["text"] = $lang["btn_draft"]; //language comes from DokuWiki core
-        }else{
-            if(!empty($INFO["exists"])){
-                $_monobook_tabs["ca-edit"]["text"] = $lang["btn_edit"]; //language comes from DokuWiki core
-            }else{
-                $_monobook_tabs["ca-edit"]["text"] = $lang["btn_create"]; //language comes from DokuWiki core
-            }
-        }
-    }elseif (actionOK("source")){ //check if action is disabled
-        $_monobook_tabs["ca-edit"]["text"]      = $lang["btn_source"]; //language comes from DokuWiki core
-        $_monobook_tabs["ca-edit"]["accesskey"] = "E";
-    }
+    // Keep the existing tab IDs so user/tabs.php can still override them.
+    $tabIds = [
+        'edit' => 'ca-edit', 'create' => 'ca-edit', 'source' => 'ca-edit',
+        'draft' => 'ca-edit', 'show' => 'ca-edit', 'revs' => 'ca-history',
+        'subscribe' => 'ca-watch', 'export_pdf' => 'tab-export-pdf',
+        'export_odt' => 'tab-export-odt',
+    ];
+    $pageItems = (new \dokuwiki\Menu\PageMenu())->getItems();
+    foreach ($pageItems as $index => $item) {
+        $type = $item->getType();
+        if (in_array($type, ['backlink', 'top'], true)) continue;
 
-
-    //old versions/revisions tab
-    if (!empty($INFO["exists"]) &&
-        actionOK("revisions")){ //check if action is disabled
-        //ATTENTION: "ca-history" is used as css id selector!
-        $_monobook_tabs["ca-history"]["text"]      = $lang["btn_revs"]; //language comes from DokuWiki core
-        $_monobook_tabs["ca-history"]["href"]      = wl(cleanID(getId()), array("do" => "revisions"), false, "&");
-        $_monobook_tabs["ca-history"]["accesskey"] = "O";
-        if ($ACT === "revisions"){ //$ACT comes from DokuWiki core
-            $_monobook_tabs["ca-history"]["class"] = "selected";
+        $id = $tabIds[$type] ?? 'ca-tool-' . $index;
+        // Keep plugin-specific attributes alongside the configurable tab fields.
+        $attributes = array_diff_key($item->getLinkAttributes(false), array_flip([
+            'href', 'accesskey', 'rel',
+        ]));
+        $_monobook_tabs[$id] = [
+            'text' => $item->getLabel(),
+            'href' => $item->getLink(),
+            'accesskey' => $item->getAccesskey(),
+            'nofollow' => $item->isNofollow(),
+            'attributes' => $attributes,
+        ];
+        if ($ACT === ($item->getParams()['do'] ?? null) || ($type === 'show' && $ACT === 'edit')) {
+            $_monobook_tabs[$id]['class'] = 'selected';
         }
     }
 
-
-    //(un)subscribe tab
-    //ATTENTION: "ca-watch" is used as css id selector!
-    if (!empty($conf["useacl"]) &&
-        !empty($conf["subscribers"]) &&
-        !empty($loginname)){  //$loginname was defined within main.php
-        //2010-11-07 "Anteater" and newer ones
-        if (empty($lang["btn_unsubscribe"])) {
-            if (actionOK("subscribe")){ //check if action is disabled
-                $_monobook_tabs["ca-watch"]["href"] = wl(cleanID(getId()), array("do" => "subscribe"), false, "&");
-                $_monobook_tabs["ca-watch"]["text"] = $lang["btn_subscribe"]; //language comes from DokuWiki core
-            }
-        //2009-12-25 "Lemming" and older ones. See the following for information:
-        //<http://www.freelists.org/post/dokuwiki/Question-about-tpl-buttonsubscribe>
-        } else {
-            if (empty($INFO["subscribed"]) && //$INFO comes from DokuWiki core
-                actionOK("subscribe")){ //check if action is disabled
-                $_monobook_tabs["ca-watch"]["href"] = wl(cleanID(getId()), array("do" => "subscribe"), false, "&");
-                $_monobook_tabs["ca-watch"]["text"] = $lang["btn_subscribe"]; //language comes from DokuWiki core
-            }elseif (actionOK("unsubscribe")){ //check if action is disabled
-                $_monobook_tabs["ca-watch"]["href"] = wl(cleanID(getId()), array("do" => "unsubscribe"), false, "&");
-                $_monobook_tabs["ca-watch"]["text"] = $lang["btn_unsubscribe"]; //language comes from DokuWiki core
-            }
-        }
+    // Older export plugins predate the core menu event.
+    $plugins = plugin_list();
+    if (!isset($_monobook_tabs['tab-export-odt']) && in_array('odt', $plugins, true)) {
+        $_monobook_tabs['tab-export-odt'] = [
+            'text' => $lang['monobook_tab_exportodt'],
+            'href' => wl($ID, ['do' => 'export_odt'], false, '&'),
+            'nofollow' => true,
+        ];
     }
-
-
-    //ODT plugin: export tab
-    //see <https://www.dokuwiki.org/plugin:odt> for info
-    if (file_exists(DOKU_PLUGIN."odt/syntax.php") &&
-        !plugin_isdisabled("odt")){
-        $_monobook_tabs["tab-export-odt"]["text"]     = $lang["monobook_tab_exportodt"];
-        $_monobook_tabs["tab-export-odt"]["href"]     = wl(cleanID(getId()), array("do" => "export_odt"), false, "&");
-        $_monobook_tabs["tab-export-odt"]["nofollow"] = true;
-    }
-
-
-    //html2pdf plugin: export tab (thanks to Luigi Micco <l.micco@tiscali.it>)
-    //see <https://www.dokuwiki.org/plugin:html2pdf> for info
-    if (file_exists(DOKU_PLUGIN."html2pdf/action.php") &&
-        !plugin_isdisabled("html2pdf")){
-        $_monobook_tabs["tab-export-pdf"]["text"]     = $lang["monobook_tab_exportpdf"];
-        $_monobook_tabs["tab-export-pdf"]["href"]     = wl(cleanID(getId()), array("do" => "export_pdf"), false, "&");
-        $_monobook_tabs["tab-export-pdf"]["nofollow"] = true;
-    }
-
-    //(un)subscribe namespace tab
-    if (!empty($conf["useacl"]) &&
-        !empty($conf["subscribers"]) &&
-        !empty($loginname)){ //$loginname was defined within main.php
-        if (empty($INFO["subscribedns"])){ //$INFO comes from DokuWiki core
-            $_monobook_tabs["ca-watchns"]["href"] = wl(cleanID(getId()), array("do" => "subscribens"), false, "&");
-            $_monobook_tabs["ca-watchns"]["text"] = $lang["btn_subscribens"]; //language comes from DokuWiki core
-        }else{
-            $_monobook_tabs["ca-watchns"]["href"] = wl(cleanID(getId()), array("do" => "unsubscribens"), false, "&");
-            $_monobook_tabs["ca-watchns"]["text"] = $lang["btn_unsubscribens"]; //language comes from DokuWiki core
-        }
+    if (!isset($_monobook_tabs['tab-export-pdf']) && in_array('html2pdf', $plugins, true)) {
+        $_monobook_tabs['tab-export-pdf'] = [
+            'text' => $lang['monobook_tab_exportpdf'],
+            'href' => wl($ID, ['do' => 'export_pdf'], false, '&'),
+            'nofollow' => true,
+        ];
     }
 
 }

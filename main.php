@@ -183,23 +183,19 @@ function _monobook_renderTabs($arr)
         $interim = "";
         //do we have an external link?
         if (!empty($element["href"])){
-            //add URL
-            $interim = "<a href=\"".hsc($element["href"])."\""; //@TODO: real URL encoding
-            //add rel="nofollow" attribute to the link?
-            if (!empty($element["nofollow"])){
-                $interim .= " rel=\"nofollow\"";
+            $attrs = $element['attributes'] ?? [];
+            $attrs['href'] = $element['href'];
+            if (!empty($element['nofollow'])) $attrs['rel'] = 'nofollow';
+            if (!empty($element['accesskey'])) {
+                $attrs['accesskey'] = $element['accesskey'];
+                $attrs['title'] ??= '[ALT+' . strtoupper($element['accesskey']) . ']';
             }
-            //add special css class?
-            if (!empty($element["class"])){
-                $interim .= " class=\"".hsc($element["class"])."\"";
-            } elseif (substr($element["href"], 0, 4) === "http" ||
-                      substr($element["href"], 0, 3) === "ftp"){
-                $interim .= " class=\"urlextern\"";
+            if (!empty($element['class'])) {
+                $attrs['class'] = $element['class'];
+            } elseif (preg_match('~^(?:https?|ftp):~i', $element['href'])) {
+                $attrs['class'] = trim(($attrs['class'] ?? '') . ' urlextern');
             }
-            //add access key?
-            if (!empty($element["accesskey"])){
-                $interim .= " accesskey=\"".hsc($element["accesskey"])."\" title=\"[ALT+".hsc(strtoupper($element["accesskey"]))."]\"";
-            }
+            $interim = '<a ' . buildAttributes($attrs);
             $interim .= ">".hsc($element["text"])."</a>";
         //internal wiki link
         }else if (!empty($element["wiki"])){
@@ -700,28 +696,20 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
              ."    <div id=\"p-personal\" class=\"portlet\">\n"
              ."      <div class=\"pBody\">\n"
              ."        <ul>\n";
-        //login?
-        if ($loginname === ""){
-            echo  "          <li id=\"pt-login\"><a href=\"".wl(cleanID(getId()), array("do" => "login"))."\" rel=\"nofollow\">".hsc($lang["btn_login"])."</a></li>\n"; //language comes from DokuWiki core
-        }else{
+        if ($loginname !== "") {
             //username and userpage
             echo "          <li id=\"pt-userpage\">".(tpl_getConf("monobook_userpage")
                                                       ? html_wikilink(tpl_getConf("monobook_userpage_ns").$loginname, hsc($loginname))
                                                       : hsc($loginname))."</li>";
-            //admin
-            if (!empty($INFO["isadmin"]) ||
-                !empty($INFO["ismanager"])){
-                echo  "          <li id=\"pt-admin\"><a href=\"".wl(cleanID(getId()), array("do" => "admin"))."\" rel=\"nofollow\">".hsc($lang["btn_admin"])."</a></li>\n"; //language comes from DokuWiki core
-            }
             //personal discussion
             if (tpl_getConf("monobook_discuss") &&
                 tpl_getConf("monobook_userpage")){
                 echo "          <li id=\"pt-mytalk\">".html_wikilink(tpl_getConf("monobook_discuss_ns").ltrim(tpl_getConf("monobook_userpage_ns"), ":").$loginname, hsc($lang["monobook_tab_mytalk"]))."</li>";
             }
-            //profile
-            echo  "          <li id=\"pt-preferences\"><a href=\"".wl(cleanID(getId()), array("do" => "profile"))."\" rel=\"nofollow\">".hsc($lang["btn_profile"])."</a></li>\n"; //language comes from DokuWiki core
-            //logout
-            echo  "          <li id=\"pt-logout\"><a href=\"".wl(cleanID(getId()), array("do" => "logout"))."\" rel=\"nofollow\">".hsc($lang["btn_logout"])."</a></li>\n"; //language comes from DokuWiki core
+        }
+        foreach ((new \dokuwiki\Menu\UserMenu())->getItems() as $item) {
+            $id = $item->getType() === 'profile' ? 'preferences' : $item->getType();
+            echo '<li id="pt-' . hsc($id) . '">' . $item->asHtmlLink(false, false) . '</li>';
         }
         echo  "        </ul>\n"
              ."      </div>\n"
