@@ -24,41 +24,17 @@ if (!defined("DOKU_INC")){
 }
 
 
-/**
- * Stores the template wide action
- *
- * Different DokuWiki actions requiring some template logic. Therefore the
- * template has to know, what we are doing right now - and that is what this
- * var is for.
- *
- * Please have a look at the "detail.php" file in the same folder, it is also
- * influencing the var's value.
- *
- * @var string
- * @author ARSAVA <dokuwiki@dev.arsava.com>
- */
+// Detail pages enter through DokuWiki's media controller. On wiki pages,
+// the core action takes precedence over the template's print and citation views.
 $monobook_action = "article";
-//note: I used $_REQUEST before (cause DokuWiki controls and fills it. Normally,
-//      using $_REQUEST is a possible security threat. For details, see
-//      <http://www.suspekt.org/2008/10/01/php-53-and-delayed-cross-site-request-forgerieshijacking/>
-//      and <https://forum.dokuwiki.org/post/16524>), but it did not work as
-//      expected by me (maybe it is a reference and setting $monobook_action
-//      also changed the contents of $_REQUEST?!). That is why I switched back,
-//      checking $_GET and $_POST like I did it before.
-if (!empty($_GET["mddo"])){
-    $monobook_action = (string)$_GET["mddo"];
-}elseif (!empty($_POST["mddo"])){
-    $monobook_action = (string)$_POST["mddo"];
+if (defined("DOKU_MEDIADETAIL")) {
+    $monobook_action = "detail";
+} elseif ($ACT === "show" && auth_quickaclcheck($ID) >= AUTH_READ) {
+    $view = $INPUT->str("mddo");
+    if (in_array($view, ["print", "cite"], true)) {
+        $monobook_action = $view;
+    }
 }
-if (!empty($monobook_action) &&
-    $monobook_action !== "article" &&
-    $monobook_action !== "print" &&
-    $monobook_action !== "detail" &&
-    $monobook_action !== "cite"){
-    //ignore unknown values
-    $monobook_action = "article";
-}
-
 
 /**
  * Stores the template wide context
