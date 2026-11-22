@@ -64,7 +64,7 @@ $lang["monobook_toolbox_default_print"] = "If default toolbox is used, show prin
 $lang["monobook_toolbox_location"]      = "If not default, use following wiki page as toolbox location:";
 
 //qr code box
-$lang["monobook_qrcodebox"] = "Show box with QR Code of current wiki page URL (for easy URL transfer to mobile browser)?";
+$lang["monobook_qrcodebox"] = "Send the current wiki page URL to api.qrserver.com to display a QR code?";
 
 //donation link/button
 $lang["monobook_donate"]          = "Show donation link/button?";
