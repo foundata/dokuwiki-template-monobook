@@ -106,10 +106,11 @@ if (empty($conf["useacl"]) || //are there any users?
         $_monobook_boxes["p-search"]["headline"] = $lang["monobook_bar_search"];
 
         //content
-        $_monobook_boxes["p-search"]["xhtml"] =  "<form action=\"".wl()."\" accept-charset=\"utf-8\" id=\"dw__search\" name=\"dw__search\">\n"
+        $_monobook_boxes["p-search"]["xhtml"] =  "<form action=\"".wl()."\" method=\"get\" role=\"search\" accept-charset=\"utf-8\" id=\"dw__search\" name=\"dw__search\">\n"
                                                 ."  <input type=\"hidden\" name=\"do\" value=\"search\" />\n"
-                                                ."  <input id=\"qsearch__in\" name=\"id\" type=\"text\" accesskey=\"f\" value=\"\" />\n"
-                                                ."  <input type=\"button\" class=\"searchButton\" id=\"searchGoButton\" value=\"".hsc($lang["monobook_btn_go"])."\" onclick=\"document.location.href='".DOKU_BASE.DOKU_SCRIPT."?id='+document.getElementById('qsearch__in').value;\" />&#160;\n"
+                                                ."  <input type=\"hidden\" name=\"id\" value=\"".hsc($ID)."\" />\n"
+                                                ."  <input id=\"qsearch__in\" name=\"q\" type=\"text\" accesskey=\"f\" value=\"".($ACT === 'search' ? hsc($QUERY) : '')."\" />\n"
+                                                ."  <input type=\"button\" class=\"searchButton\" id=\"searchGoButton\" value=\"".hsc($lang["monobook_btn_go"])."\" onclick=\"document.location.href='".DOKU_BASE.DOKU_SCRIPT."?id='+encodeURIComponent(this.form.elements.q.value);\" />&#160;\n"
                                                 ."  <input type=\"submit\" name=\"fulltext\" class=\"searchButton\" value=\"".hsc($lang["monobook_btn_search"])."\" />\n"
                                                 ."</form>";
     }
