@@ -191,7 +191,7 @@ function _monobook_renderTabs($arr)
                 $attrs['title'] ??= '[ALT+' . strtoupper($element['accesskey']) . ']';
             }
             if (!empty($element['class'])) {
-                $attrs['class'] = $element['class'];
+                $attrs['class'] = trim(($attrs['class'] ?? '') . ' ' . $element['class']);
             } elseif (preg_match('~^(?:https?|ftp):~i', $element['href'])) {
                 $attrs['class'] = trim(($attrs['class'] ?? '') . ' urlextern');
             }
@@ -227,8 +227,8 @@ function _monobook_renderTabs($arr)
             }
             $interim .= ">&#160;".hsc($element["text"])."&#160;</span>";
         }
-        //store it
-        $elements[] = "        <li id=\"".hsc($li_id)."\">".$interim."</li>\n";
+        $li = buildAttributes(['id' => $li_id, 'class' => $element['menuType'] ?? ''], true);
+        $elements[] = "        <li $li>$interim</li>\n";
     }
 
     //show everything created
@@ -708,8 +708,10 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
             }
         }
         foreach ((new \dokuwiki\Menu\UserMenu())->getItems() as $item) {
-            $id = $item->getType() === 'profile' ? 'preferences' : $item->getType();
-            echo '<li id="pt-' . hsc($id) . '">' . $item->asHtmlLink(false, false) . '</li>';
+            $type = $item->getType();
+            $id = $type === 'profile' ? 'preferences' : $type;
+            echo '<li id="pt-' . hsc($id) . '" class="' . hsc($type) . '">' .
+                $item->asHtmlLink(false, false) . '</li>';
         }
         echo  "        </ul>\n"
              ."      </div>\n"

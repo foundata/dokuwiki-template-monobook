@@ -126,14 +126,15 @@ if (empty($conf["useacl"]) || //are there any users?
             $_monobook_boxes["p-tb"]["xhtml"] =  "        <ul>\n";
             foreach ($pageItems as $item) {
                 if ($item->getType() === 'backlink') {
-                    $_monobook_boxes["p-tb"]["xhtml"] .= '<li id="tb-whatlinkshere">' . $item->asHtmlLink(false, false) . '</li>';
+                    $_monobook_boxes["p-tb"]["xhtml"] .= '<li id="tb-whatlinkshere" class="backlink">' . $item->asHtmlLink(false, false) . '</li>';
                 }
             }
             $siteIds = ['recent' => 'tb-recent', 'media' => 'tb-upload', 'index' => 'tb-special'];
             foreach ((new \dokuwiki\Menu\SiteMenu())->getItems() as $item) {
                 $type = $item->getType();
                 $id = $siteIds[$type] ?? 'tool-' . $type;
-                $_monobook_boxes["p-tb"]["xhtml"] .= '<li id="' . hsc($id) . '">' . $item->asHtmlLink(false, false) . '</li>';
+                $_monobook_boxes["p-tb"]["xhtml"] .= '<li id="' . hsc($id) . '" class="' . hsc($type) . '">' .
+                    $item->asHtmlLink(false, false) . '</li>';
             }
             //add link to a printable version? this is not needed in every case (and
             //therefore configurable) cause the print stylesheets are used automatically
