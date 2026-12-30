@@ -64,7 +64,7 @@ if (empty($conf["useacl"]) || //are there any users?
             if ($interim === "" ||
                 $interim === false){
                 //creation/edit link if the defined page got no content
-                $_monobook_boxes["p-x-navigation"]["xhtml"] = "[&#160;".html_wikilink($nav_location, hsc($lang["monobook_fillplaceholder"]." (".$nav_location.")"))."&#160;]<br />";
+                $_monobook_boxes["p-x-navigation"]["xhtml"] = "[&#160;".html_wikilink(':' . $nav_location, $lang['monobook_fillplaceholder'] . " ($nav_location)")."&#160;]<br />";
             }else{
                 //the rendered page content
                 $_monobook_boxes["p-x-navigation"]["xhtml"] = $interim;
@@ -158,7 +158,7 @@ if (empty($conf["useacl"]) || //are there any users?
                 if ($interim === "" ||
                     $interim === false){
                     //add creation/edit link if the defined page got no content
-                    $_monobook_boxes["p-tb"]["xhtml"] =  "<li>[&#160;".html_wikilink($toolbox_location, hsc($lang["monobook_fillplaceholder"]." (".$toolbox_location.")"), null)."&#160;]<br /></li>";
+                    $_monobook_boxes["p-tb"]["xhtml"] =  "<li>[&#160;".html_wikilink(':' . $toolbox_location, $lang['monobook_fillplaceholder'] . " ($toolbox_location)")."&#160;]<br /></li>";
                 }else{
                     //add the rendered page content
                     $_monobook_boxes["p-tb"]["xhtml"] =  $interim."\n";
