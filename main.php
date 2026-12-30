@@ -204,11 +204,9 @@ function _monobook_renderTabs($arr)
             $interim .= ">".hsc($element["text"])."</a>";
         //internal wiki link
         }else if (!empty($element["wiki"])){
-            //add special css class?
-            if (!empty($element["class"])){
-                $interim = "<span class=\"".hsc($element["class"])."\">".html_wikilink($element["wiki"], hsc($element["text"]))."</span>";
-            }else{
-                $interim = html_wikilink($element["wiki"], hsc($element["text"]));
+            $interim = html_wikilink($element['wiki'], $element['text']);
+            if (!empty($element['class'])) {
+                $interim = '<span class="' . hsc($element['class']) . '">' . $interim . '</span>';
             }
         /* Following works, but I think it is too heavy... //use a wiki page as content
         } elseif ($element["wiki_include"]){
@@ -704,12 +702,12 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
         if ($loginname !== "") {
             //username and userpage
             echo "          <li id=\"pt-userpage\">".(tpl_getConf("monobook_userpage")
-                                                      ? html_wikilink(tpl_getConf("monobook_userpage_ns").$loginname, hsc($loginname))
+                                                      ? html_wikilink(tpl_getConf("monobook_userpage_ns").$loginname, $loginname)
                                                       : hsc($loginname))."</li>";
             //personal discussion
             if (tpl_getConf("monobook_discuss") &&
                 tpl_getConf("monobook_userpage")){
-                echo "          <li id=\"pt-mytalk\">".html_wikilink(tpl_getConf("monobook_discuss_ns").ltrim(tpl_getConf("monobook_userpage_ns"), ":").$loginname, hsc($lang["monobook_tab_mytalk"]))."</li>";
+                echo "          <li id=\"pt-mytalk\">".html_wikilink(tpl_getConf("monobook_discuss_ns").ltrim(tpl_getConf("monobook_userpage_ns"), ":").$loginname, $lang["monobook_tab_mytalk"])."</li>";
             }
         }
         foreach ((new \dokuwiki\Menu\UserMenu())->getItems() as $item) {
