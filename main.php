@@ -685,7 +685,7 @@ if (file_exists(DOKU_TPLINC."lang/".$conf["lang"]."/style.css")){
           //default
           echo "style=\"background-image:url(".DOKU_TPL."static/3rd/dokuwiki/logo.png);\"";
       }
-      echo " accesskey=\"h\" title=\"[ALT+H]\"></a>\n";
+      echo ' accesskey="h" aria-label="' . hsc($conf['title']) . '" title="[ALT+H]"></a>' . "\n";
       ?>
     </div>
     <?php
