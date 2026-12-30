@@ -6,4 +6,38 @@
   template and "/user/rtl.css". You have been warned!
  *****************************************************************************/
 
-/* right-to-left-support is still TODO - Feel free to send patches */
+/* Keep the article clear of the portlets on the right. */
+html[dir=rtl] #column-content {
+  float: left;
+  margin: 0 -12.2em .6em 0;
+}
+html[dir=rtl] #content {
+  margin-left: 0;
+  margin-right: 12.2em;
+  border-left: none;
+  border-right: 1px solid #aaa;
+}
+html[dir=rtl] #p-logo,
+html[dir=rtl] #p-personal {
+  left: auto;
+  right: 0;
+}
+html[dir=rtl] #p-personal {
+  text-align: left;
+}
+html[dir=rtl] #p-cactions {
+  left: auto;
+  right: 11.5em;
+  padding-left: 0;
+  padding-right: 1em;
+}
+html[dir=rtl] #p-cactions li {
+  float: right;
+  margin-left: .3em;
+  margin-right: 0;
+}
+html[dir=rtl] #qsearch__out {
+  left: auto;
+  right: 150px;
+  text-align: right;
+}
