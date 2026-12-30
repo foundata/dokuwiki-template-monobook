@@ -105,14 +105,30 @@ if (empty($conf["useacl"]) || //are there any users?
         //headline
         $_monobook_boxes["p-search"]["headline"] = $lang["monobook_bar_search"];
 
-        //content
-        $_monobook_boxes["p-search"]["xhtml"] =  "<form action=\"".wl()."\" method=\"get\" role=\"search\" accept-charset=\"utf-8\" id=\"dw__search\" name=\"dw__search\">\n"
-                                                ."  <input type=\"hidden\" name=\"do\" value=\"search\" />\n"
-                                                ."  <input type=\"hidden\" name=\"id\" value=\"".hsc($ID)."\" />\n"
-                                                ."  <input id=\"qsearch__in\" name=\"q\" type=\"text\" accesskey=\"f\" value=\"".($ACT === 'search' ? hsc($QUERY) : '')."\" />\n"
-                                                ."  <input type=\"button\" class=\"searchButton\" id=\"searchGoButton\" value=\"".hsc($lang["monobook_btn_go"])."\" onclick=\"document.location.href='".DOKU_BASE.DOKU_SCRIPT."?id='+encodeURIComponent(this.form.elements.q.value);\" />&#160;\n"
-                                                ."  <input type=\"submit\" name=\"fulltext\" class=\"searchButton\" value=\"".hsc($lang["monobook_btn_search"])."\" />\n"
-                                                ."</form>";
+        // Keep Go separate from full-text search and expose the QuickSearch event.
+        $searchForm = new \dokuwiki\Form\Form([
+            'action' => wl(), 'method' => 'get', 'role' => 'search',
+            'id' => 'dw__search', 'name' => 'dw__search', 'class' => 'search',
+        ], true);
+        $searchForm->setHiddenField('do', 'search');
+        $searchForm->setHiddenField('id', $ID);
+        $searchForm->addTextInput('q')
+            ->id('qsearch__in')
+            ->attr('accesskey', 'f')
+            ->val($ACT === 'search' ? $QUERY : '')
+            ->useInput(false);
+        $searchForm->addTag('input')->attrs([
+            'type' => 'button', 'class' => 'searchButton', 'id' => 'searchGoButton',
+            'value' => $lang['monobook_btn_go'],
+            'onclick' => 'document.location.href=' . json_encode(DOKU_BASE . DOKU_SCRIPT . '?id=') .
+                '+encodeURIComponent(this.form.elements.q.value);',
+        ]);
+        $searchForm->addHTML('&#160;');
+        $searchForm->addTag('input')->attrs([
+            'type' => 'submit', 'name' => 'fulltext', 'class' => 'searchButton',
+            'value' => $lang['monobook_btn_search'],
+        ]);
+        $_monobook_boxes['p-search']['xhtml'] = $searchForm->toHTML('QuickSearch');
     }
 
     //toolbox
