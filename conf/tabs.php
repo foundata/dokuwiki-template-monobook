@@ -76,7 +76,7 @@ if (empty($conf["useacl"]) || //are there any users?
         'subscribe' => 'ca-watch', 'export_pdf' => 'tab-export-pdf',
         'export_odt' => 'tab-export-odt',
     ];
-    $pageItems = (new \dokuwiki\Menu\PageMenu())->getItems();
+    $pageItems = require DOKU_TPLINC . 'inc_pagemenu.php';
     foreach ($pageItems as $index => $item) {
         $type = $item->getType();
         if (in_array($type, ['backlink', 'top'], true)) continue;
@@ -98,19 +98,20 @@ if (empty($conf["useacl"]) || //are there any users?
         }
     }
 
-    // Older export plugins predate the core menu event.
+    // ODT and dw2pdf control their own visibility. Only legacy html2pdf needs a fallback.
     $plugins = plugin_list();
-    if (!isset($_monobook_tabs['tab-export-odt']) && in_array('odt', $plugins, true)) {
-        $_monobook_tabs['tab-export-odt'] = [
-            'text' => $lang['monobook_tab_exportodt'],
-            'href' => wl($ID, ['do' => 'export_odt'], false, '&'),
-            'nofollow' => true,
-        ];
-    }
-    if (!isset($_monobook_tabs['tab-export-pdf']) && in_array('html2pdf', $plugins, true)) {
+    if (!isset($_monobook_tabs['tab-export-pdf']) && !empty($INFO['exists']) && actionOK('export_pdf') &&
+        in_array('html2pdf', $plugins, true) && !in_array('dw2pdf', $plugins, true)) {
+        $pdfParams = ['do' => 'export_pdf'];
+        if (!empty($DATE_AT)) {
+            $pdfParams['at'] = $DATE_AT;
+        } elseif (!empty($REV)) {
+            $pdfParams['rev'] = $REV;
+        }
         $_monobook_tabs['tab-export-pdf'] = [
+            'menuType' => 'export_pdf',
             'text' => $lang['monobook_tab_exportpdf'],
-            'href' => wl($ID, ['do' => 'export_pdf'], false, '&'),
+            'href' => wl($ID, $pdfParams, false, '&'),
             'nofollow' => true,
         ];
     }
