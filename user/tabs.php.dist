@@ -3,7 +3,7 @@
 /**
  * User defined tab configuration of the "monobook" DokuWiki template
  *
- * Create a "/user/tabs.php" file if you want to add/remove some buttons.
+ * Create a "/user/tabs.php" file if you want to add or remove tabs.
  * The template recognizes and loads the provided tab data automatically.
  * You may want to rename this file from "tabs.php.dist" to "tabs.php"
  * to get a good starting point as it provides some examples. The comments of
@@ -59,20 +59,9 @@ if (!empty($conf["recent_days"])){
 */
 
 
-/*
-//(un)subscribe namespace tab
-if (!empty($conf["useacl"]) &&
-    !empty($conf["subscribers"]) &&
-    !empty($loginname)){ //$loginname was defined within main.php
-    if (empty($INFO["subscribedns"])){ //$INFO comes from DokuWiki core
-        $_monobook_tabs["ca-watchns"]["href"] = wl(cleanID(getId()), array("do" => "subscribens"), false, "&");
-        $_monobook_tabs["ca-watchns"]["text"] = $lang["btn_subscribens"]; //language comes from DokuWiki core
-    }else{
-        $_monobook_tabs["ca-watchns"]["href"] = wl(cleanID(getId()), array("do" => "unsubscribens"), false, "&");
-        $_monobook_tabs["ca-watchns"]["text"] = $lang["btn_unsubscribens"]; //language comes from DokuWiki core
-    }
-}
-*/
+// DokuWiki manages page and namespace subscriptions in the same view.
+// To hide the subscription tab, uncomment the following line.
+// unset($_monobook_tabs['ca-watch']);
 
 
 /*
