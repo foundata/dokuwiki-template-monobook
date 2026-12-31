@@ -959,8 +959,8 @@ div#column-one #t-qrcode a:visited {
   cursor: default;
   text-decoration: none;
 }
-/* translation plugin by Anreas Gohr */
-div#column-one .pBody .dokuwiki .plugin_translation span {
+/* The sidebar supplies the title. The current language opens the dropdown. */
+div#column-one .pBody .dokuwiki .plugin_translation > span.title {
   display: none;
 }
 div#column-one .pBody .dokuwiki .plugin_translation {

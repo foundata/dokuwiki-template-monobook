@@ -13,7 +13,10 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ## [Unreleased]
 
-- Nothing worth mentioning right now.
+### Fixed
+
+- The Translation plugin shows the current language again, so visitors can
+  open the language dropdown in the sidebar.
 
 
 ## [2026-12-31]
