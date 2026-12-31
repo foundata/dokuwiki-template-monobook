@@ -70,7 +70,7 @@ $meta["monobook_qrcodebox"] = array("onoff");
 
 //donation link/button
 $meta["monobook_donate"]     = array("onoff");
-$meta["monobook_donate_url"] = array("string", "_pattern" => "/^.{1,6}:\/{2}.+$/");
+$meta["monobook_donate_url"] = array("string", "_pattern" => "~^(?:.{1,6}://.+)?$~");
 
 //TOC
 $meta["monobook_toc_position"] = array("multichoice", "_choices" => array("article", "sidebar"));

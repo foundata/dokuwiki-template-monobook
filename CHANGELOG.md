@@ -13,6 +13,11 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ## [Unreleased]
 
+### Changed
+
+- The optional donation button now requires your own URL in
+  `monobook_donate_url`.
+
 ### Fixed
 
 - Signing out works on DokuWiki Librarian and Mort.

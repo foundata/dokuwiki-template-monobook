@@ -67,7 +67,7 @@ $lang["monobook_toolbox_location"]      = "Falls nicht die Standard-Toolbox, fol
 
 //donation link/button
 $lang["monobook_donate"]          = "'Spenden'-Link/button anzeigen?";
-$lang["monobook_donate_url"]      = "Folgende URL als Spendenziel benutzen:";
+$lang["monobook_donate_url"]      = "Spenden-URL (leer lassen, um die Schaltfläche auszublenden)";
 
 //TOC
 $lang["monobook_toc_position"] = "Position des Inhaltsverzeichnisses";

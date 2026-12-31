@@ -55,9 +55,10 @@ $_monobook_btns["mbfdw"]["nofollow"] = !(cleanID(getID()) === "start");
 
 
 //donation button
-if (tpl_getConf("monobook_donate")){
+$monobook_donate_url = trim((string) tpl_getConf("monobook_donate_url"));
+if (tpl_getConf("monobook_donate") && $monobook_donate_url !== '') {
     $_monobook_btns["donate"]["img"]      = DOKU_TPL."static/img/button-donate.gif";
-    $_monobook_btns["donate"]["href"]     = tpl_getConf("monobook_donate_url");
+    $_monobook_btns["donate"]["href"]     = $monobook_donate_url;
     $_monobook_btns["donate"]["width"]    = 80;
     $_monobook_btns["donate"]["height"]   = 15;
     $_monobook_btns["donate"]["title"]    = $lang["monobook_donate"];

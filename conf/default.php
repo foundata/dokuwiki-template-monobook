@@ -70,7 +70,7 @@ $conf["monobook_qrcodebox"] = 1; //1: use/show box with QR Code of current page'
 
 //donation link/button
 $conf["monobook_donate"]     = 0; //1: use/show donation link/button
-$conf["monobook_donate_url"] = "https://donate.arsava.com/dokuwiki-template-monobook/"; //custom donation URL
+$conf["monobook_donate_url"] = ""; //custom donation URL
 
 //TOC
 $conf["monobook_toc_position"] = "article"; //article: show TOC embedded within the article; "sidebar": show TOC near the navigation, left column

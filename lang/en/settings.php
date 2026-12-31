@@ -67,7 +67,7 @@ $lang["monobook_qrcodebox"] = "Send the current wiki page URL to api.qrserver.co
 
 //donation link/button
 $lang["monobook_donate"]          = "Show donation link/button?";
-$lang["monobook_donate_url"]      = "Use following URL for donations:";
+$lang["monobook_donate_url"]      = "Donation URL (leave blank to hide the button)";
 
 //TOC
 $lang["monobook_toc_position"] = "Table of contents (TOC) position";
