@@ -13,6 +13,11 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ## [Unreleased]
 
+- Nothing worth mentioning right now.
+
+
+## [2026-12-31]
+
 ### Changed
 
 - The optional donation button now requires your own URL in
@@ -20,9 +25,20 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Fixed
 
-- Signing out works on DokuWiki Librarian and Mort.
-- PDF exports keep the selected revision. Disabling exports no longer hides
-  other page actions.
+- Signing out works on DokuWiki Librarian and Mort. Thanks to
+  [jheim2](https://github.com/foundata/dokuwiki-template-monobook/pull/25) and
+  [JoergCH](https://github.com/foundata/dokuwiki-template-monobook/issues/27).
+- PDF exports keep the selected revision. Thanks to
+  [micgro42](https://github.com/foundata/dokuwiki-template-monobook/pull/22) and
+  [snathan100](https://github.com/foundata/dokuwiki-template-monobook/issues/28).
+- Disabling exports no longer hides other page actions.
 - Namespace searches keep the originating page.
-- Translated sidebars and image references respect page permissions.
+- Translated sidebars and image references respect page permissions. Thanks to
+  [Klap-in](https://github.com/foundata/dokuwiki-template-monobook/pull/11)
+  for the translation helper fix.
+- Print views load `user/print.css`. Thanks to
+  [iolsmit](https://github.com/foundata/dokuwiki-template-monobook/pull/19).
 - Template assets load on Apache 2.4 without `mod_access_compat`.
+
+[unreleased]: https://github.com/foundata/dokuwiki-template-monobook/compare/2026-12-31...HEAD
+[2026-12-31]: https://github.com/foundata/dokuwiki-template-monobook/releases/tag/2026-12-31

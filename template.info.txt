@@ -1,7 +1,7 @@
 base     monobook
 author   foundata
 email    office@foundata.com
-date     2026-11-22
+date     2026-12-31
 name     monobook template
 desc     monobook brings you the traditional MediaWiki/Wikipedia look and feel for DokuWiki.
 url      https://www.dokuwiki.org/template:monobook
