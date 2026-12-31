@@ -9,7 +9,7 @@
  *          the author(s) of this file in doubt.
  *
  * @license GPLv2 (http://www.gnu.org/licenses/gpl2.html)
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @link https://www.dokuwiki.org/template:monobook
  * @link https://www.dokuwiki.org/devel:templates
  * @link https://www.dokuwiki.org/devel:coding_style
@@ -45,7 +45,7 @@ if (defined("DOKU_MEDIADETAIL")) {
  * page or not.
  *
  * @var string
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  */
 $monobook_context = "article";
 if (preg_match("/^".tpl_getConf("monobook_discuss_ns")."?$|^".tpl_getConf("monobook_discuss_ns").".*?$/i", ":".getNS(getID()))){
@@ -57,7 +57,7 @@ if (preg_match("/^".tpl_getConf("monobook_discuss_ns")."?$|^".tpl_getConf("monob
  * Stores the name the current client used to login
  *
  * @var string
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  */
 $loginname = "";
 if (!empty($conf["useacl"])){
@@ -156,7 +156,7 @@ if (file_exists(DOKU_TPLINC."/user/buttons.php")){
  *        - "accesskey" (optional)
  *          accesskey="<value>" will be added to the link if "href" is set
  *          (otherwise this option will do nothing).
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @return bool
  * @see _monobook_renderButtons()
  * @see _monobook_renderBoxes()
@@ -267,7 +267,7 @@ function _monobook_renderTabs($arr)
  *          aware of XSS and stuff.
  *        - "headline" (optional)
  *          Headline to show above the box. Leave empty/do not set for none.
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @return bool
  * @see _monobook_renderButtons()
  * @see _monobook_renderTabs()
@@ -369,7 +369,7 @@ function _monobook_renderBoxes($arr)
  *        - "title" (optional)
  *          title="<value>"  will be added to the link and image if "title"
  *          is set + alt="<value>".
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @return bool
  * @see _monobook_renderButtons()
  * @see _monobook_renderBoxes()
