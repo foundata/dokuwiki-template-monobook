@@ -57,10 +57,10 @@ $lang["monobook_copyright_translate"] = "If not default and <a href=\"https://ww
 $lang["monobook_search"] = "Show search form?";
 
 //toolbox
-$lang["monobook_toolbox"]               = "Show toolbox?";
-$lang["monobook_toolbox_default"]       = "If yes, use default toolbox?";
-$lang["monobook_toolbox_default_print"] = "If default toolbox is used, show printable version link?";
-$lang["monobook_toolbox_location"]      = "If not default, use following wiki page as toolbox location:";
+$lang["monobook_toolbox"]               = "Show the Tools section?";
+$lang["monobook_toolbox_default"]       = "Use the default tools?";
+$lang["monobook_toolbox_default_print"] = "Show a link to the printable version in the default tools?";
+$lang["monobook_toolbox_location"]      = "Wiki page to use instead of the default tools:";
 
 //qr code box
 $lang["monobook_qrcodebox"] = "Send the current wiki page URL to api.qrserver.com to display a QR code?";

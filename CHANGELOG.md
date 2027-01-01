@@ -22,6 +22,13 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
   [camlafit](https://github.com/foundata/dokuwiki-template-monobook/pull/20)
   for the suggestion.
 
+### Changed
+
+- Renamed "Toolbox" to "Tools" in seven languages and updated the Korean
+  search labels. Thanks to
+  [araname](https://github.com/foundata/dokuwiki-template-monobook/pull/4)
+  for the suggestion.
+
 ### Fixed
 
 - The Translation plugin shows the current language again, so visitors can

@@ -42,7 +42,7 @@ $lang["monobook_tab_exportpdf"] = "Export: PDF";
 $lang["monobook_bar_views"] = "Affichages";
 $lang["monobook_bar_personnaltools"] = "Propres outils";
 $lang["monobook_bar_navigation"] = "Navigation";
-$lang["monobook_bar_toolbox"] = "Boîte à outils";
+$lang["monobook_bar_toolbox"] = "Outils";
 $lang["monobook_bar_inotherlanguages"] = "Autres langues";
 $lang["monobook_bar_search"] = "Recherche";
 
@@ -52,8 +52,6 @@ $lang["monobook_btn_search"] = "Recherche";
 
 //default toolbox
 $lang["monobook_toolbxdef_whatlinkshere"] = "Pages liées";
-$lang["monobook_toolbxdef_upload"] = "Télécharger";
-$lang["monobook_toolbxdef_siteindex"] = "Page d'index";
 $lang["monobook_toolbxdef_print"] = "Version imprimable";
 $lang["monobook_toolboxdef_permanent"] = "Lien permanent";
 $lang["monobook_toolboxdef_cite"] = "Citer cette page";

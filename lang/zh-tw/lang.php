@@ -42,7 +42,7 @@ $lang["monobook_tab_exportpdf"] = "匯出成: PDF檔";
 $lang["monobook_bar_views"] = "檢視";
 $lang["monobook_bar_personnaltools"] = "個人工具";
 $lang["monobook_bar_navigation"] = "導覽";
-$lang["monobook_bar_toolbox"] = "工具箱";
+$lang["monobook_bar_toolbox"] = "工具";
 $lang["monobook_qrcodebox"] = "QR Code";
 $lang["monobook_bar_inotherlanguages"] = "其他語言";
 $lang["monobook_bar_search"] = "搜尋";
@@ -53,8 +53,6 @@ $lang["monobook_btn_search"] = "搜尋";
 
 //default toolbox
 $lang["monobook_toolbxdef_whatlinkshere"] = "相關連接";
-$lang["monobook_toolbxdef_upload"] = "上傳檔案";
-$lang["monobook_toolbxdef_siteindex"] = "網站地圖";
 $lang["monobook_toolbxdef_print"] = "預覽列印";
 $lang["monobook_toolboxdef_permanent"] = "永久鏈接";
 $lang["monobook_toolboxdef_cite"] = "引用這篇文章";

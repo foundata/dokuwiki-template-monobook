@@ -43,7 +43,7 @@ $lang["monobook_tab_exportpdf"] = "Eksport: PDF";
 $lang['monobook_bar_views'] = 'Views';
 $lang['monobook_bar_personnaltools'] = 'Personalaj iloj';
 $lang['monobook_bar_navigation'] = 'Navigado';
-$lang['monobook_bar_toolbox'] = 'Ilaro';
+$lang['monobook_bar_toolbox'] = 'Iloj';
 $lang['monobook_bar_inotherlanguages'] = 'En aliaj lingvoj';
 $lang['monobook_bar_search'] = 'Serĉo';
 
@@ -53,8 +53,6 @@ $lang['monobook_btn_search'] = 'Serĉo';
 
 //default toolbox
 $lang["monobook_toolbxdef_whatlinkshere"] = "Ligoj tien";
-$lang["monobook_toolbxdef_upload"] = "Ŝarĝi dosieron";
-$lang["monobook_toolbxdef_siteindex"] = "Indekso";
 $lang["monobook_toolbxdef_print"] = "Printebla versio";
 $lang["monobook_toolboxdef_permanent"] = "Rekta ligo";
 $lang["monobook_toolboxdef_cite"] = "Citi tiun artikolon";
