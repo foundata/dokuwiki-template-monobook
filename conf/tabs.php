@@ -76,10 +76,14 @@ if (empty($conf["useacl"]) || //are there any users?
         'subscribe' => 'ca-watch', 'export_pdf' => 'tab-export-pdf',
         'export_odt' => 'tab-export-odt',
     ];
+    // PDF export uses saved content, even when the editor has unsaved changes.
+    $showPdf = $ACT === 'show' && $monobook_action === 'article'
+        && !empty($INFO['exists']) && actionOK('export_pdf');
     $pageItems = require DOKU_TPLINC . 'inc_pagemenu.php';
     foreach ($pageItems as $index => $item) {
         $type = $item->getType();
         if (in_array($type, ['backlink', 'top'], true)) continue;
+        if ($type === 'export_pdf' && !$showPdf) continue;
 
         $id = $tabIds[$type] ?? 'ca-tool-' . $index;
         // As in DokuWiki's getListItems(), the type belongs on the list item.
@@ -104,9 +108,9 @@ if (empty($conf["useacl"]) || //are there any users?
         }
     }
 
-    // ODT and dw2pdf control their own visibility. Only legacy html2pdf needs a fallback.
+    // Only legacy html2pdf needs a fallback when dw2pdf is absent.
     $plugins = plugin_list();
-    if (!isset($_monobook_tabs['tab-export-pdf']) && !empty($INFO['exists']) && actionOK('export_pdf') &&
+    if ($showPdf && !isset($_monobook_tabs['tab-export-pdf']) &&
         in_array('html2pdf', $plugins, true) && !in_array('dw2pdf', $plugins, true)) {
         $pdfParams = ['do' => 'export_pdf'];
         if (!empty($DATE_AT)) {

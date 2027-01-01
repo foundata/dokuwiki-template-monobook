@@ -31,6 +31,9 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ### Fixed
 
+- The PDF tab appears only when viewing a saved page or revision. Thanks to
+  [snathan100](https://github.com/foundata/dokuwiki-template-monobook/issues/28)
+  for reporting the misleading tab in the editor.
 - The Translation plugin shows the current language again, so visitors can
   open the language dropdown in the sidebar.
 
