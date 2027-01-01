@@ -21,6 +21,14 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 - Add custom footer content with `conf/footer.html`. Thanks to
   [camlafit](https://github.com/foundata/dokuwiki-template-monobook/pull/20)
   for the suggestion.
+- Navigation can use the nearest readable page in the current namespace
+  or a parent. Thanks to
+  [brians1196](https://github.com/foundata/dokuwiki-template-monobook/issues/8)
+  for the suggestion.
+- Custom tabs can use translated labels and page links with the Translation
+  plugin. Thanks to
+  [retostauss](https://github.com/foundata/dokuwiki-template-vector/issues/14)
+  for the suggestion.
 
 ### Changed
 
