@@ -13,6 +13,12 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ## [Unreleased]
 
+### Added
+
+- Each namespace can have its own logo. Thanks to
+  [RJWoodhead](https://github.com/foundata/dokuwiki-template-monobook/pull/21)
+  for the proposal.
+
 ### Fixed
 
 - The Translation plugin shows the current language again, so visitors can
